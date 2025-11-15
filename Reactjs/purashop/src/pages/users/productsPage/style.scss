@@ -1,0 +1,64 @@
+@use "sass:map";
+@import "src/style/pages/theme";
+
+.container {
+    padding: 30px 0;
+
+    .sidebar {
+        padding-right: 20px;
+
+        .sidebar_item {
+            margin-bottom: 20px;
+
+            h2 {
+                color: rgb(28, 28, 28);
+                font-weight: 700;
+                margin-bottom: 10px;
+            }
+
+            .price_range_wrap {
+                display: flex;
+                flex-direction: column;
+                row-gap: 10px;
+            }
+
+            .tags {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+
+                .tag {
+                    font-size: 12px;
+                    color: #6f6f6f;
+                    display: inline-block;
+                    padding: 8px 25px 6px;
+                    cursor: pointer;
+                    background: #f5f5f5;
+                    margin-bottom: 0;
+
+                    &:hover,
+                    &:active {
+                        background: map.get($theme-color, "main");
+                        color: #ffffff;
+                    }
+
+                }
+            }
+
+            ul li {
+                list-style: none;
+
+                a {
+                    text-decoration: none;
+                    line-height: 30px;
+                    color: map.get($theme-color, "normal-text");
+
+                    &:hover {
+                    background: map.get($theme-color, "main");
+
+                    }
+                }
+            }
+        }
+    }
+}

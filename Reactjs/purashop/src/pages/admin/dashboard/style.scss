@@ -1,0 +1,87 @@
+@use "sass:map";
+@import "src/style/pages/theme";
+
+/* ---- Biến (Variables) ---- */
+.admin-dashboard-page {
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+
+  .admin-title {
+    text-align: center;
+    font-weight: 700;
+    color: #222;
+    font-size: 28px;
+    margin-bottom: 40px;
+  }
+
+  .row {
+    display: flex;
+    justify-content: center;
+    gap: 20px; // khoảng cách giữa các card
+  }
+
+  .admin-card {
+    border: none;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    padding: 10px;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0d6efd;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .card-text {
+      color: #555;
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    // 🎯 Nút "Đi đến"
+    .btn {
+      width: 100%;
+      border-radius: 50px; // bo tròn mềm hơn
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      padding: 10px 0;
+      border: none;
+      background: linear-gradient(135deg, #0d6efd, #007bff);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      text-align: center;
+
+      &:hover {
+        background: linear-gradient(135deg, #0056b3, #004085);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+  }
+}

@@ -1,0 +1,449 @@
+@use "sass:map";
+// Hãy đảm bảo đường dẫn import này đúng với cấu trúc của bạn
+@import "src/style/pages/theme";
+
+/* style.scss cho trang Orders */
+.admin-order-page {
+  // <--- ĐÃ ĐỔI TÊN
+  min-height: 100vh;
+  background-color: #f9fafb;
+  padding: 2rem;
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  // Header Section
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    .page-title {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+  }
+
+  // Buttons
+  .btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.btn-secondary {
+      background-color: #ffffff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+
+      &:hover {
+        background-color: #f9fafb;
+      }
+    }
+
+    &.btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+
+      &:hover {
+        background-color: #1d4ed8;
+      }
+    }
+
+    // === THÊM MỚI: Nút View ===
+    &.btn-view {
+      background-color: #06b6d4; // Cyan
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+
+      &:hover {
+        background-color: #0891b2;
+      }
+    }
+
+    &.btn-edit {
+      background-color: #f59e0b; // Amber
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+
+      &:hover {
+        background-color: #d97706;
+      }
+    }
+
+    &.btn-delete {
+      background-color: #ef4444;
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+
+      &:hover {
+        background-color: #dc2626;
+      }
+    }
+  }
+
+  // Table Wrapper
+  .table-wrapper {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  // Order Table
+  .order-table {
+    // <--- ĐÃ ĐỔI TÊN
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      background: linear-gradient(to right, #a855f7, #9333ea);
+
+      tr {
+        th {
+          padding: 1rem 1.5rem;
+          text-align: left;
+          font-weight: 600;
+          color: #ffffff;
+          font-size: 0.875rem;
+          text-transform: none;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid #e5e7eb;
+        transition: background-color 0.2s ease;
+
+        &:nth-child(even) {
+          background-color: #f9fafb;
+        }
+
+        &:hover {
+          background-color: #f3f4f6;
+        }
+
+        td {
+          padding: 1rem 1.5rem;
+          color: #374151;
+          font-size: 0.875rem;
+        }
+      }
+    }
+
+    /* === XÓA: .stock-badge (vì đã thay bằng status) === */
+
+    // === THÊM MỚI: Status Badge Styles ===
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px; // Pill shape
+      color: #ffffff;
+
+      &.status-pending {
+        background-color: #f59e0b; // Amber
+      }
+
+      &.status-processing {
+        background-color: #3b82f6; // Blue
+      }
+
+      &.status-shipped {
+        background-color: #10b981; // Green
+      }
+
+      &.status-cancelled {
+        background-color: #ef4444; // Red
+      }
+
+      &.status-default {
+        background-color: #6b7280; // Gray
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+  }
+
+  // Loading & Error States
+  .loading,
+  .error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-size: 1.125rem;
+  }
+
+  .loading {
+    color: #6b7280;
+    min-height: 150px; // Loading nhỏ hơn cho modal
+  }
+
+  .error {
+    color: #ef4444;
+  }
+
+  // Modal (Giữ nguyên phần lớn)
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .modal-content {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: slideIn 0.3s ease-out;
+    position: relative;
+  }
+
+  .modal-header {
+    background: linear-gradient(to right, #a855f7, #9333ea);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0.5rem 0.5rem 0 0;
+
+    .modal-title {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .modal-body {
+    padding: 1.5rem;
+
+    .delete-message {
+      font-size: 1rem;
+      color: #374151;
+      margin: 0;
+      text-align: center;
+
+      strong {
+        color: #ef4444;
+      }
+    }
+  }
+
+  // === THÊM MỚI: Style cho xem chi tiết đơn hàng ===
+  .order-details-view {
+    p {
+      font-size: 1rem;
+      color: #374151;
+      margin-bottom: 0.75rem;
+
+      strong {
+        color: #1f2937;
+        margin-right: 0.5rem;
+      }
+    }
+
+    .item-list-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+    }
+
+    .item-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f3f4f6;
+
+        .item-name {
+          color: #374151;
+        }
+
+        .item-price {
+          color: #1f2937;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  .order-form {
+
+    // <--- ĐÃ ĐỔI TÊN
+    .form-group {
+      margin-bottom: 1rem;
+
+      label {
+        display: block;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 0.625rem 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        color: #374151;
+        transition: border-color 0.2s ease;
+
+        &:focus {
+          outline: none;
+          border-color: #9333ea;
+          box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+        }
+
+        &::placeholder {
+          color: #9ca3af;
+        }
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      select {
+        cursor: pointer;
+        background-color: #ffffff;
+      }
+    }
+  }
+
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    background-color: #f9fafb;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+
+  // Responsive Design (Giữ nguyên)
+  @media (max-width: 768px) {
+    padding: 1rem;
+
+    .page-header {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+
+      .header-actions {
+        width: 100%;
+
+        .btn {
+          flex: 1;
+        }
+      }
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    .order-table {
+      // <--- ĐÃ ĐỔI TÊN
+      min-width: 800px;
+    }
+
+    .modal-content {
+      width: 95%;
+      max-height: 95vh;
+    }
+
+    .modal-footer {
+      flex-direction: column;
+
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+}

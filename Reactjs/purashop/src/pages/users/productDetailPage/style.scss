@@ -1,0 +1,75 @@
+@use "sass:map";
+@import "src/style/pages/theme";
+
+.product_detail_pic {
+  display: flex;
+  column-gap: 10px;
+
+  img{
+    flex:0 0 65%;
+    object-fit: cover;
+    width: 70%;
+
+
+  }
+  .main{
+        flex:0 0 35%;
+        display: grid;
+        align-items: stretch;
+
+        img{
+            width: 60%;
+            object-fit: cover;
+            &:not(:first-child){
+                padding-top: 5px;
+            }
+        }
+  }
+}
+.product_default_text{
+    h2{
+        color: #252525;
+        font-weight: 700;
+    }
+    .seen_icon{
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+        line-height: 30px;
+        column-gap: 5px;
+    }
+    h3{
+
+    }
+    p{
+        margin:10px 0;
+        line-height: 25px;
+    }
+    ul{
+        margin: 20px 0;
+        border-top:1px solid #eee ;
+        padding-top: 20px;
+
+        li{
+            list-style: none;
+            display: flex;
+            column-gap: 20px;
+            line-height: 35px;
+
+            b{
+                width: 150px;
+
+            }
+            span{
+             display: flex;
+            column-gap: 5px;
+            align-items: center;
+                svg{
+                    font-size: 20px;
+                    cursor: pointer;
+
+                }
+            }
+        }
+    }
+}

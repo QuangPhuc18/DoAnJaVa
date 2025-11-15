@@ -1,0 +1,112 @@
+@use "sass:map";
+@import "src/style/pages/theme";
+
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.53);
+  height: 100vh;
+
+  .login-box {
+    display: flex;
+    width: 800px;
+    height: 445px;
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+
+    .login-left,
+    .login-right {
+      padding: 40px;
+    }
+
+    .login-left {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+     
+
+      h1 {
+        margin: 0;
+      }
+
+      p {
+        margin-top: 5px;
+        margin-bottom: 20px;
+        color: #555;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .password-wrapper {
+        position: relative;
+
+        .toggle-password {
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          cursor: pointer;
+        }
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: #ff3945;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+
+      .forgot-password {
+        color: #007bff;
+        cursor: pointer;
+        margin-bottom: 5px;
+      }
+
+      .create-account {
+        span {
+          color: #007bff;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .login-right {
+      flex: 1;
+      background: #e6f0ff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      img {
+        max-width: 200px;
+        margin-bottom: 20px;
+      }
+
+      h4 {
+        margin: 0;
+        color: #333;
+      }
+    }
+  }
+}
